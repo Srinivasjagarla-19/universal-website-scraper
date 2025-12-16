@@ -13,6 +13,26 @@ A small production-oriented Flask application that scrapes arbitrary public web 
 
 The `/scrape` endpoint always responds using the schema specified in the project brief.
 
+## Tested URLs
+
+The scraper was tested using the following URLs:
+
+1. https://en.wikipedia.org/wiki/Artificial_intelligence  
+   - Static HTML page
+   - Validates static scraping and section parsing
+<img width="1919" height="1140" alt="image" src="https://github.com/user-attachments/assets/446744a9-6426-4e73-b2e6-fccb48d38c73" />
+
+2. https://vercel.com  
+   - JavaScript-rendered marketing website
+   - Validates Playwright fallback and tab interactions
+<img width="1919" height="1136" alt="image" src="https://github.com/user-attachments/assets/fb65bad4-85ff-485a-8b4f-8877645bcf27" />
+
+3. https://news.ycombinator.com  
+   - Paginated content
+   - Validates pagination depth ≥ 3
+<img width="1919" height="1136" alt="image" src="https://github.com/user-attachments/assets/e859e477-99da-4b1a-94e6-153f3396ef77" />
+
+
 ## Setup & Run Instructions
 
 ### 1. Clone / open the project
