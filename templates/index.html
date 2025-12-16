@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="app-card shadow-sm p-4">
+  <h1 class="h4 mb-3 text-primary fw-semibold">Universal Website Scraper + JSON Viewer</h1>
+  <p class="text-muted mb-4">Enter any public URL to extract structured sections and inspect the JSON payload.</p>
+
+  <form id="scrape-form" class="mb-3" novalidate>
+    <div class="row g-2 align-items-center">
+      <div class="col-md-9">
+        <label for="url-input" class="form-label mb-1">Target URL</label>
+        <input
+          type="url"
+          class="form-control custom-input"
+          id="url-input"
+          name="url"
+          placeholder="https://example.com"
+          required
+        />
+      </div>
+      <div class="scra col-md-3 d-flex align-items-end justify-content-md-end mt-3 mt-md-0">
+        <button type="submit" id="scrape-button" class="btn btn-primary w-100 custom-btn">
+          <span class="btn-label">Scrape</span>
+          <span class="btn-spinner d-none ms-2 spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div id="alert-container" class="mb-3" aria-live="polite"></div>
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div>
+      <small id="meta-info" class="text-muted"></small>
+    </div>
+    <button id="download-json" class="btn btn-outline-secondary btn-sm d-none custom-btn-secondary" type="button">
+      <span class="me-1">Download JSON</span>
+      <span class="download-icon">&#8681;</span>
+    </button>
+  </div>
+
+  <div id="loading-indicator" class="loading-overlay d-none" aria-hidden="true">
+    <div class="loading-content">
+      <div class="spinner-border text-primary mb-2" role="status"></div>
+      <div class="text-muted small">Scraping in progress. This may take a few seconds.</div>
+    </div>
+  </div>
+
+  <div id="results-container" class="results-container fade-in d-none mt-3">
+    <h2 class="h6 mb-3">Sections</h2>
+    <div class="accordion" id="sections-accordion"></div>
+
+    <div class="mt-4">
+      <h3 class="h6 mb-2">Full JSON</h3>
+      <pre id="json-viewer" class="json-viewer mb-0"><code class="json-code"></code></pre>
+    </div>
+  </div>
+</div>
+{% endblock %}
